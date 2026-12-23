@@ -1,0 +1,14 @@
+# Dataset definition for fine-tuning the hazard detector (Ultralytics YOLO format).
+# The stock Open Images model already detects Stairs; fine-tuning adds drop-offs
+# (ledges, missing floor) and adapts it to the robot's own camera height and lens.
+#
+# Layout: datasets/hazards/{images,labels}/{train,val}
+# Add Open Images "Stairs" images plus your own frames recorded on the robot:
+#   ros2 bag record /camera/image_raw
+path: datasets/hazards
+train: images/train
+val: images/val
+
+names:
+  0: Stairs
+  1: Drop
