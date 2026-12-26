@@ -1,123 +1,139 @@
-# 🤖 Autonomous Mobile Rescue Robot | ROS 2
+# Autonomous Search & Rescue Robot | ROS 2
 
-**A ROS 2-based Autonomous Mobile Robot (AMR) simulation designed for search-and-rescue scenarios, combining autonomous navigation, SLAM, computer vision, and safety-aware motion control.**
+A simulation-focused Autonomous Mobile Robot (AMR) project exploring autonomous mapping, navigation, person detection, depth-based distance estimation, and safety-aware motion control in a search-and-rescue environment.
 
-[![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy-blue?logo=ros)](https://docs.ros.org/en/jazzy/)
+[![ROS 2 Jazzy](https://img.shields.io/badge/ROS_2-Jazzy-22314E?logo=ros)](https://docs.ros.org/en/jazzy/)
 [![Gazebo](https://img.shields.io/badge/Simulation-Gazebo-orange)](https://gazebosim.org/)
-[![Navigation](https://img.shields.io/badge/Navigation-Nav2-green)](https://navigation.ros.org/)
+[![Nav2](https://img.shields.io/badge/Navigation-Nav2-2E8B57)](https://navigation.ros.org/)
+[![SLAM Toolbox](https://img.shields.io/badge/Mapping-SLAM%20Toolbox-blue)](https://github.com/SteveMacenski/slam_toolbox)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
----
-
-## 🎥 Project Demo
-
-**Watch the robot simulation in action:**
-
-<!-- Replace VIDEO_ID with your YouTube video ID -->
-[![Autonomous Rescue Robot Demo](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
-
-*Click the thumbnail to watch the demonstration.*
-
-> Video demonstration coming soon.
+> **Project type:** ROS 2 simulation prototype  
+> **Focus:** Autonomous systems, mobile robotics, perception, and safe navigation
 
 ---
 
-## 📸 Simulation Gallery
+## Demo
 
-<!-- Add your actual screenshots to docs/images/ -->
+**A recorded demonstration will be added here.** The planned walkthrough will show the robot in Gazebo, map/navigation visualization in RViz, person detection, and the velocity safety behavior.
 
-| Gazebo Simulation | RViz Visualization |
+<!-- After uploading a demo to YouTube, replace YOUTUBE_VIDEO_ID below and uncomment:
+[![Watch the Autonomous Rescue Robot demo](https://img.youtube.com/vi/YOUTUBE_VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=YOUTUBE_VIDEO_ID)
+-->
+
+---
+
+## Visual Walkthrough
+
+Add real screenshots captured from this repository's running simulation to `docs/images/`. Suggested filenames:
+
+| Screenshot | What it should demonstrate |
 |---|---|
-| ![Gazebo Simulation](docs/images/gazebo-simulation.png) | ![RViz Visualization](docs/images/rviz-navigation.png) |
-| Robot operating in the simulated rescue environment. | Robot navigation and sensor visualization. |
+| `gazebo-world.png` | Robot and simulated rescue environment in Gazebo |
+| `rviz-navigation.png` | Robot pose, map, LiDAR and navigation view in RViz |
+| `slam-map.png` | Occupancy-grid map generated using SLAM Toolbox |
+| `person-detection.png` | Actual perception output with person bounding box |
+| `safety-stop.png` | Evidence of the safety guard stopping the robot |
 
-| SLAM Mapping | Person Detection |
-|---|---|
-| ![SLAM Map](docs/images/slam-map.png) | ![Person Detection](docs/images/person-detection.png) |
-| Environment mapping using SLAM Toolbox. | YOLO-based person detection. |
+<!-- Once the image files have been committed, add them with:
+![Gazebo simulation](docs/images/gazebo-world.png)
+![RViz navigation](docs/images/rviz-navigation.png)
+![SLAM map](docs/images/slam-map.png)
+![Person detection](docs/images/person-detection.png)
+![Safety stop](docs/images/safety-stop.png)
+-->
+
+*Only screenshots from the actual project should be placed in this gallery; do not use illustrative images as evidence of system behavior.*
 
 ---
 
-## 🚀 Project Overview
+## Overview
 
-The Autonomous Mobile Rescue Robot is a simulation-focused robotics project developed using ROS 2. It explores how an autonomous robot can navigate an environment, build a map, detect people, estimate their distance, and apply safety-aware motion control.
+The project integrates several robotics subsystems into a ROS 2-based AMR simulation. The robot can be used to explore a mapped environment and test navigation and perception workflows relevant to search-and-rescue scenarios.
 
-The system integrates autonomous navigation, simultaneous localization and mapping (SLAM), computer vision, depth-based distance estimation, and velocity safety filtering.
+The main engineering focus is the integration between:
 
-The objective is to demonstrate how multiple robotics subsystems can work together in a simulated search-and-rescue environment.
+- **Mapping and localization:** SLAM Toolbox and the navigation stack.
+- **Autonomous navigation:** Nav2-based planning and movement in simulation.
+- **Perception:** YOLOv8 person detection using camera input.
+- **Distance estimation:** Approximate range estimation using RGB-D depth data.
+- **Safety-aware control:** A velocity guard that can suppress motion commands when the person-detection safety condition is active.
+- **Simulation and visualization:** Gazebo and RViz.
 
-## ✨ Key Features
+## Key Features
 
-- **Autonomous Navigation:** Navigation using ROS 2 Nav2.
-- **SLAM:** Environment mapping and localization using SLAM Toolbox.
-- **Person Detection:** YOLOv8-based person detection through the perception pipeline.
-- **Distance Estimation:** Approximate distance estimation using RGB-D depth information.
-- **Safety-Aware Motion Control:** Velocity gating to stop robot motion when a detected person triggers the safety condition.
-- **Gazebo Simulation:** Simulated robot and rescue environment.
-- **RViz Visualization:** Visualization of robot state, maps, sensors, and navigation.
+- ROS 2 package-based system organization.
+- Simulated mobile robot and rescue environment in Gazebo.
+- Environment mapping using SLAM Toolbox.
+- Navigation stack integration with Nav2.
+- YOLOv8-based person detection pipeline.
+- Approximate person distance estimation from RGB-D depth data.
+- Velocity safety gating before commands are sent to the simulated robot.
+- RViz-based visualization and debugging.
+- Docker-based development environment.
 
-## 🧠 System Architecture
+## System Architecture
 
 ```text
-             RGB-D Camera
-                  |
-                  v
-          YOLOv8 Detection
-                  |
-                  v
-         Person Detection Node
-                  |
-          Detection + Distance
-                  |
-                  v
-          Safety Guard Node
-                  |
-                  v
-       Velocity Safety Filtering
-                  |
-                  v
-              Gazebo
-                  
-       LiDAR / Odometry
-                  |
-                  v
-           SLAM Toolbox
-                  |
-                  v
-          Map / Localization
-                  |
-                  v
-             Nav2 Stack
-                  |
-                  v
-          Navigation Commands
+                         PERCEPTION PIPELINE
+ RGB-D Camera ──> YOLOv8 Person Detection ──> Detection + Depth Estimate
+                                                     |
+                                                     v
+                                               Safety Guard
+                                                     |
+                                                     v
+                                              Safe Velocity
+                                                     |
+                                                     v
+                                                Gazebo Robot
+
+                         NAVIGATION PIPELINE
+ LiDAR + Odometry ──> SLAM / Localization ──> Map + Robot Pose
+                                                     |
+                                                     v
+                                                   Nav2
+                                                     |
+                                                     v
+                                            Navigation Velocity
+                                                     |
+                                                     v
+                                               Safety Guard
 ```
 
-The perception and navigation pipelines are integrated through ROS 2 topics and nodes. The safety guard filters velocity commands before they reach the simulated robot.
+The safety guard sits between motion commands and the simulated robot. It applies the configured safety condition before forwarding velocity commands. The navigation and perception pipelines are ROS 2 components connected through topics.
 
-## 🛠️ Technology Stack
+## Technology Stack
 
-| Category | Technologies |
+| Area | Tools |
 |---|---|
-| Robotics Middleware | ROS 2 Jazzy |
+| Middleware | ROS 2 Jazzy |
 | Simulation | Gazebo |
 | Navigation | Nav2 |
 | Mapping | SLAM Toolbox |
 | Visualization | RViz2 |
-| Computer Vision | OpenCV, YOLOv8 |
-| Programming | Python, C++ |
-| Robot Modeling | URDF, Xacro |
-| Development | Ubuntu, Docker |
+| Perception | YOLOv8, OpenCV |
+| Depth sensing | Simulated RGB-D data |
+| Robot model | URDF / Xacro |
+| Languages | Python, C++ |
+| Environment | Ubuntu, Docker, colcon |
 
-## 📂 Repository Structure
+## ROS 2 Workspace
+
+| Package | Responsibility |
+|---|---|
+| `amr_base` | Base-level robot control and safety-related nodes |
+| `amr_bringup` | Launch and system integration |
+| `amr_description` | Robot model and description files |
+| `amr_perception` | Person detection and distance-estimation pipeline |
+| `amr_sim` | Gazebo simulation assets and configuration |
+
+## Repository Layout
 
 ```text
 autonomous-rescue-robot-ros2/
-│
 ├── docker/
 │   ├── Dockerfile
 │   └── compose.yaml
-│
 ├── ros2_ws/
 │   ├── maps/
 │   └── src/
@@ -126,68 +142,94 @@ autonomous-rescue-robot-ros2/
 │       ├── amr_description/
 │       ├── amr_perception/
 │       └── amr_sim/
-│
-├── README.md
 ├── LICENSE
-└── NOTICE.md
+├── NOTICE.md
+└── README.md
 ```
 
-## ⚙️ Core ROS 2 Packages
+## Run the Development Environment
 
-| Package | Responsibility |
-|---|---|
-| `amr_base` | Base robot control and safety-related functionality |
-| `amr_bringup` | Launch and system integration |
-| `amr_description` | Robot URDF/Xacro description |
-| `amr_perception` | Person detection and distance estimation |
-| `amr_sim` | Gazebo simulation environment and configurations |
+### Prerequisites
 
-## 🎯 Project Objectives
+- Git
+- Docker Engine
+- Docker Compose plugin
+- A browser to access the noVNC desktop
 
-1. Integrate multiple ROS 2 packages into a unified AMR system.
-2. Implement autonomous navigation in a simulated environment.
-3. Generate environment maps using SLAM.
-4. Explore computer vision-based person detection.
-5. Estimate the distance of detected people using depth information.
-6. Implement safety-aware velocity control.
+### 1. Clone the repository
 
-## 🔬 Current Scope and Limitations
+```bash
+git clone https://github.com/Avdhoot-Ukirde/autonomous-rescue-robot-ros2.git
+cd autonomous-rescue-robot-ros2
+```
 
-This project is currently a simulation-based prototype.
+### 2. Build and start the container
 
-- Person detection identifies people in camera input; it does not establish their medical condition or confirm that they need rescue.
-- Distance estimation depends on simulated RGB-D sensor data and is not calibrated for real-world operation.
+```bash
+docker compose -f docker/compose.yaml up -d --build
+```
+
+### 3. Open the desktop
+
+Open [http://localhost:6080](http://localhost:6080) in your browser to access the container's noVNC desktop.
+
+### 4. Build the ROS 2 workspace
+
+Open a terminal inside the container and run:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd /home/ubuntu/ros2_ws
+colcon build
+source install/setup.bash
+```
+
+The Docker Compose configuration mounts the repository's `ros2_ws` directory into the container at `/home/ubuntu/ros2_ws`.
+
+> **Launch note:** The workspace includes multiple launch files for description, simulation, SLAM, navigation, and RViz. Use the launch file appropriate to the stage you want to run. Refer to the package launch files and configuration before starting individual nodes; launch arguments and startup order may depend on the selected workflow.
+
+## Validation Notes
+
+The following behaviors were tested during development:
+
+- Hazard-guard unit tests passed.
+- The person-detection pipeline published a detection state and an approximate depth-derived distance in the simulated scene.
+- The safety guard was integrated with the person-detection state.
+- When the person-detection safety condition was active, the safe velocity output was observed at zero.
+- Navigation and simulation components were brought up for integration testing.
+
+A complete end-to-end evaluation of every navigation, perception, and safety scenario has not yet been established. Performance figures are therefore not claimed.
+
+## Scope and Limitations
+
+This is a **simulation-based prototype**, not a field-ready rescue robot.
+
+- Person detection identifies a person-like object in camera input; it does not determine medical condition or confirm that someone requires rescue.
+- Depth-based distance is an approximate estimate from simulated sensor data and is not calibrated for real-world measurements.
 - Physical robot deployment and hardware testing have not been completed.
-- Real-world obstacle, hazard, and drop-off detection require further validation.
+- Real-world reliability, dynamic obstacle handling, hazardous terrain, stairs, drop-offs, and rescue performance require further design and validation.
 
-## 🔮 Future Improvements
+## Future Work
 
-- Integrate LiDAR-based obstacle and hazard detection.
-- Implement improved victim localization and tracking.
-- Develop multi-goal autonomous search strategies.
-- Add thermal imaging and additional environmental sensors.
-- Deploy the system on a physical mobile robot.
-- Evaluate navigation and perception performance under more realistic conditions.
+- Improve victim/person localization and tracking.
+- Add systematic search patterns and multi-goal exploration.
+- Expand obstacle and hazard detection.
+- Evaluate navigation and perception across repeatable test scenarios.
+- Integrate additional sensors, such as thermal imaging, where appropriate.
+- Port and validate the system on a physical mobile robot.
 
-## 🚀 Getting Started
+## Developer
 
-This repository contains a ROS 2 workspace and Docker configuration.
-
-For installation and launch instructions, see the project setup documentation and the configuration files in the repository.
-
-## 👨‍💻 Developer
-
-**Avdhoot Ukirde**
-
-B.Tech – Robotics & Artificial Intelligence | Minor in Data Science
+**Avdhoot Ukirde**  
+B.Tech, Robotics & Artificial Intelligence | Minor in Data Science
 
 - GitHub: [@Avdhoot-Ukirde](https://github.com/Avdhoot-Ukirde)
 - LinkedIn: [Avdhoot Ukirde](https://www.linkedin.com/in/avdhoot-ukirde/)
 
-## 📜 License
+## Attribution and License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) for details, including original project attribution.
+This repository includes work adapted from [hassaballa1/autonomous-mobile-robot](https://github.com/hassaballa1/autonomous-mobile-robot). Original attribution and license notices are retained; see [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE).
 
 ---
 
-*Developed as a robotics engineering project exploring autonomous navigation, perception, and safety-aware control using ROS 2.*
+*Built to explore the integration of ROS 2 navigation, mapping, perception, and safety-aware control in a simulated autonomous mobile robot.*
